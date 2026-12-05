@@ -788,7 +788,7 @@
     var prioValues = prioLabels.map(function (p) {
       return metrics.priorityCounts[p] || 0;
     });
-    var prioColors = ['#D96B52', '#E6D5C3', '#98785A', '#8A7360'];
+    var prioColors = ['#ef4444', '#f59e0b', '#3b82f6', '#14b8a6'];
 
     if (typeof window.Chart === 'function') {
       if (chartInstances.category) chartInstances.category.destroy();

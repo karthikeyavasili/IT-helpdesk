@@ -37,22 +37,22 @@
   --taupe-soft: rgba(152, 120, 90, 0.28);
   --hero-gradient: linear-gradient(135deg, #3b2b1e 0%, #59432f 55%, #98785a 100%);
 
-  /* Priority Badges — High Contrast on Deep Mocha #59432F */
-  --p1-bg: rgba(220, 76, 62, 0.22);
-  --p1-text: #ffd2cc;
-  --p1-border: rgba(245, 138, 125, 0.48);
+  /* Priority Badges — Distinct High-Contrast Colors (No Brown Blending) */
+  --p1-bg: #b91c1c;
+  --p1-text: #ffffff;
+  --p1-border: #f87171;
 
-  --p2-bg: rgba(230, 213, 195, 0.2);
-  --p2-text: #f3e7da;
-  --p2-border: rgba(230, 213, 195, 0.52);
+  --p2-bg: #f59e0b;
+  --p2-text: #1c1208;
+  --p2-border: #fde68a;
 
-  --p3-bg: rgba(152, 120, 90, 0.28);
-  --p3-text: #faf5f0;
-  --p3-border: rgba(216, 199, 182, 0.42);
+  --p3-bg: #1d4ed8;
+  --p3-text: #ffffff;
+  --p3-border: #60a5fa;
 
-  --p4-bg: rgba(59, 43, 30, 0.45);
-  --p4-text: #d8c7b6;
-  --p4-border: rgba(230, 213, 195, 0.25);
+  --p4-bg: #0f766e;
+  --p4-text: #ffffff;
+  --p4-border: #5eead4;
 
   --success-bg: rgba(110, 231, 183, 0.14);
   --success-text: #b7f7d8;
@@ -101,21 +101,21 @@ html.light {
   --taupe-soft: rgba(152, 120, 90, 0.18);
   --hero-gradient: linear-gradient(135deg, #f3e7da 0%, #e6d5c3 55%, #d6beaa 100%);
 
-  --p1-bg: #fef2f2;
+  --p1-bg: #fee2e2;
   --p1-text: #991b1b;
-  --p1-border: #fecaca;
+  --p1-border: #f87171;
 
-  --p2-bg: #fdf6ec;
-  --p2-text: #7c4a12;
-  --p2-border: #d9b68c;
+  --p2-bg: #ffedd5;
+  --p2-text: #9a3412;
+  --p2-border: #fb923c;
 
-  --p3-bg: #f3ece4;
-  --p3-text: #59432f;
-  --p3-border: rgba(152, 120, 90, 0.4);
+  --p3-bg: #dbeafe;
+  --p3-text: #1e40af;
+  --p3-border: #60a5fa;
 
-  --p4-bg: #f6f2ed;
-  --p4-text: #6b5542;
-  --p4-border: rgba(89, 67, 47, 0.22);
+  --p4-bg: #ccfbf1;
+  --p4-text: #115e59;
+  --p4-border: #2dd4bf;
 
   --success-bg: #ecfdf5;
   --success-text: #065f46;
@@ -886,7 +886,7 @@ html.light .hero-preview-card {
 }
 
 .form-control.invalid {
-  border-color: var(--p1-text);
+  border-color: var(--error-text);
 }
 
 textarea.form-control {
