@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Tickets — TriageDesk</title>
+    <meta
+      name="description"
+      content="Browse, search, sort, group, and filter triaged IT helpdesk tickets persisted locally in your browser."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('triagedesk_theme_v1') === 'light') {
+            document.documentElement.classList.add('light');
+          }
+        } catch (_e) {}
+      })();
+    </script>
+    <script defer src="js/data.js"></script>
+    <script defer src="js/triage.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body data-page="tickets">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </span>
+          <span>TriageDesk</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="raise-ticket.html" class="nav-link">Raise a Ticket</a>
+          <a href="tickets.html" class="nav-link active" aria-current="page">All Tickets</a>
+          <a href="dashboard.html" class="nav-link">Dashboard &amp; FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="themeToggleBtn"
+            class="theme-toggle"
+            aria-label="Switch to champagne light mode"
+            aria-pressed="false"
+          >
+            <svg data-icon="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg data-icon="sun" style="display: none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+          <a href="raise-ticket.html" class="btn btn-primary btn-pill header-cta">Raise a Ticket</a>
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            class="mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="raise-ticket.html" class="mobile-nav-link">Raise a Ticket</a>
+        <a href="tickets.html" class="mobile-nav-link active">All Tickets</a>
+        <a href="dashboard.html" class="mobile-nav-link">Dashboard &amp; FAQ</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">All Triaged Tickets</h1>
+            <p class="page-subtitle">
+              Organized helpdesk queue combining default sample tickets with new submissions saved in
+              <span class="mono">localStorage</span>.
+            </p>
+          </div>
+          <button type="button" id="resetDemoBtn" class="btn btn-secondary">Reset Demo Data</button>
+        </div>
+
+        <div id="ticketsStatusNotice" class="form-alert" role="status" aria-live="polite"></div>
+
+        <section class="kpi-strip" aria-label="Queue summary counts">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Tickets</div>
+            <div class="kpi-value tabular" id="kpiTotalTickets">12</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">P1 Critical</div>
+            <div class="kpi-value tabular" id="kpiP1Tickets">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">P2 High</div>
+            <div class="kpi-value tabular" id="kpiP2Tickets">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Saved User Submissions</div>
+            <div class="kpi-value tabular" id="kpiUserTickets">0</div>
+          </div>
+        </section>
+
+        <div class="queue-tabs-row">
+          <div class="segmented-bar" role="tablist" aria-label="Priority queue tabs">
+            <button type="button" role="tab" class="segmented-btn active" data-queue-tab="all" aria-selected="true">All (12)</button>
+            <button type="button" role="tab" class="segmented-btn" data-queue-tab="P1 Critical" aria-selected="false">P1 Critical</button>
+            <button type="button" role="tab" class="segmented-btn" data-queue-tab="P2 High" aria-selected="false">P2 High</button>
+            <button type="button" role="tab" class="segmented-btn" data-queue-tab="P3 Medium" aria-selected="false">P3 Medium</button>
+            <button type="button" role="tab" class="segmented-btn" data-queue-tab="P4 Low" aria-selected="false">P4 Low</button>
+            <button type="button" role="tab" class="segmented-btn" data-queue-tab="user" aria-selected="false">New Submissions</button>
+          </div>
+
+          <div class="segmented-bar" role="group" aria-label="Layout view mode">
+            <button type="button" class="segmented-btn active" data-view-mode="table" aria-pressed="true">Table View</button>
+            <button type="button" class="segmented-btn" data-view-mode="grouped" aria-pressed="false">Grouped by Team</button>
+          </div>
+        </div>
+
+        <section class="toolbar" aria-label="Search, filter, and sort tickets">
+          <div>
+            <label for="ticketSearch" class="toolbar-label">Search by ID, employee, or keyword</label>
+            <input
+              type="search"
+              id="ticketSearch"
+              class="form-control"
+              placeholder="Search e.g. TKT-1001, Maya, VPN, phishing..."
+            />
+          </div>
+
+          <div>
+            <label for="categoryFilter" class="toolbar-label">Category</label>
+            <select id="categoryFilter" class="form-control">
+              <option value="All">All Categories</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="sortSelect" class="toolbar-label">Sort Order</label>
+            <select id="sortSelect" class="form-control">
+              <option value="newest">Newest First</option>
+              <option value="priority-desc">Highest Priority First</option>
+              <option value="id-asc">Ticket ID (Ascending)</option>
+            </select>
+          </div>
+
+          <div>
+            <button type="button" id="clearFiltersBtn" class="btn btn-ghost">Clear Filters</button>
+          </div>
+        </section>
+
+        <div class="table-meta-bar">
+          <span id="ticketsResultCount" class="tabular">Showing 12 of 12 tickets</span>
+          <span>Click <strong>Inspect</strong> on any ticket to read its priority rationale and suggested reply.</span>
+        </div>
+
+        <div id="ticketsTableWrap" class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Ticket ID</th>
+                <th scope="col">Summary &amp; Submitter</th>
+                <th scope="col">Category</th>
+                <th scope="col">Priority</th>
+                <th scope="col">Support Team</th>
+                <th scope="col">Details</th>
+              </tr>
+            </thead>
+            <tbody id="ticketsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="ticketsGroupedWrap" class="team-group-list" hidden></div>
+
+        <div id="ticketsEmptyState" class="surface-card empty-state" hidden>
+          <h3>No tickets match your current filters</h3>
+          <p>Try clearing your search query or switching back to the All queue tab.</p>
+          <button type="button" id="emptyClearFiltersBtn" class="btn btn-primary">
+            Clear All Filters
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <div
+      id="ticketModalBackdrop"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTicketHeading"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <h2 id="modalTicketHeading" style="font-size: 1.1875rem">
+              Ticket <span id="modalTicketId" class="mono"></span>
+            </h2>
+            <div id="modalSubmitter" class="result-meta-line"></div>
+          </div>
+          <button
+            type="button"
+            id="ticketModalClose"
+            class="modal-close"
+            aria-label="Close ticket details"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="result-section">
+          <div class="result-kv-grid">
+            <div>
+              <span class="result-field-label">Category</span>
+              <span id="modalCategory" class="result-field-value"></span>
+            </div>
+            <div>
+              <span class="result-field-label">Priority</span>
+              <div><span id="modalPriorityBadge" class="priority-badge"></span></div>
+            </div>
+            <div>
+              <span class="result-field-label">Assigned Support Team</span>
+              <span id="modalTeam" class="result-field-value"></span>
+            </div>
+            <div>
+              <span class="result-field-label">Target SLA</span>
+              <span id="modalSla" class="result-field-value"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-section">
+          <span class="result-field-label">Issue Description</span>
+          <p id="modalDescription" style="color: var(--text-primary)"></p>
+        </div>
+
+        <div class="result-section">
+          <span class="result-field-label">One-Line Priority Reason</span>
+          <p id="modalReason" style="color: var(--text-primary); font-weight: 500"></p>
+        </div>
+
+        <div class="result-section">
+          <span class="result-field-label">Suggested First Response</span>
+          <p id="modalSuggestedReply" class="result-reply-text" style="margin-top: 6px"></p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>TriageDesk · PS-01 AI IT Helpdesk Ticket Triage (HTML5, CSS3 &amp; Vanilla JS)</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="raise-ticket.html">Raise a Ticket</a>
+          <a href="tickets.html">All Tickets</a>
+          <a href="dashboard.html#faq">Help &amp; FAQ</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Remix TriageDesk — AI IT Helpdesk Ticket Triage",
+  "description": "Front-end IT helpdesk ticket triage application using deterministic keyword and urgency rules to classify category, priority, support team, and suggested response.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

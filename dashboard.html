@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard &amp; FAQ — TriageDesk</title>
+    <meta
+      name="description"
+      content="Ticket volume analytics by category and priority, team workload, SLA reference targets, and helpdesk FAQ."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('triagedesk_theme_v1') === 'light') {
+            document.documentElement.classList.add('light');
+          }
+        } catch (_e) {}
+      })();
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script defer src="js/data.js"></script>
+    <script defer src="js/triage.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body data-page="dashboard">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </span>
+          <span>TriageDesk</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="raise-ticket.html" class="nav-link">Raise a Ticket</a>
+          <a href="tickets.html" class="nav-link">All Tickets</a>
+          <a href="dashboard.html" class="nav-link active" aria-current="page">Dashboard &amp; FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="themeToggleBtn"
+            class="theme-toggle"
+            aria-label="Switch to champagne light mode"
+            aria-pressed="false"
+          >
+            <svg data-icon="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg data-icon="sun" style="display: none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+          <a href="raise-ticket.html" class="btn btn-primary btn-pill header-cta">Raise a Ticket</a>
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            class="mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="raise-ticket.html" class="mobile-nav-link">Raise a Ticket</a>
+        <a href="tickets.html" class="mobile-nav-link">All Tickets</a>
+        <a href="dashboard.html" class="mobile-nav-link active">Dashboard &amp; FAQ</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">Triage Analytics &amp; Help FAQ</h1>
+            <p class="page-subtitle">
+              Structured overview of ticket distribution, support team workload, SLA targets, and submission guidance.
+            </p>
+          </div>
+          <div class="hero-cta-row">
+            <a href="#faq" class="btn btn-ghost">Jump to FAQ</a>
+            <a href="tickets.html" class="btn btn-secondary">Inspect Ticket Queue</a>
+          </div>
+        </div>
+
+        <section class="kpi-strip" aria-label="Dashboard summary totals">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Active Tickets</div>
+            <div class="kpi-value tabular" id="dashTotalTickets">12</div>
+            <div class="kpi-note">Combined sample + user queue</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">P1 Critical</div>
+            <div class="kpi-value tabular" id="dashP1Tickets">0</div>
+            <div class="kpi-note">15 min target response</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">P2 High</div>
+            <div class="kpi-value tabular" id="dashP2Tickets">0</div>
+            <div class="kpi-note">1 hr target response</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Submitted in Browser</div>
+            <div class="kpi-value tabular" id="dashUserTickets">0</div>
+            <div class="kpi-note">Persisted via localStorage</div>
+          </div>
+        </section>
+
+        <section class="charts-grid" aria-label="Ticket distribution charts">
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2 style="font-size: 1.0625rem">Tickets by Category</h2>
+              <span id="chartModeLabel" class="ticket-submeta">Interactive Chart</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas
+                id="categoryChartCanvas"
+                aria-label="Chart showing ticket count by IT category"
+                role="img"
+              ></canvas>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2 style="font-size: 1.0625rem">Tickets by Priority</h2>
+              <span class="ticket-submeta">P1 Critical to P4 Low</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas
+                id="priorityChartCanvas"
+                aria-label="Chart showing ticket count by priority level"
+                role="img"
+              ></canvas>
+            </div>
+          </article>
+        </section>
+
+        <section class="breakdown-grid" aria-label="Team workload and SLA targets">
+          <article class="surface-card">
+            <h2 style="font-size: 1.0625rem">Support Team Workload</h2>
+            <p class="ticket-submeta" style="margin-top: 4px">
+              Routed ticket count and urgent P1/P2 load per specialist team.
+            </p>
+            <div id="categoryBreakdownList" class="bar-list"></div>
+          </article>
+
+          <article class="surface-card" style="padding: 24px 0 0">
+            <div style="padding: 0 24px 16px">
+              <h2 style="font-size: 1.0625rem">Priority &amp; SLA Reference</h2>
+              <p class="ticket-submeta" style="margin-top: 4px">
+                Response targets and classification scope.
+              </p>
+            </div>
+            <div style="overflow-x: auto">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Priority</th>
+                    <th scope="col">Count</th>
+                    <th scope="col">SLA Target</th>
+                    <th scope="col">Scope</th>
+                  </tr>
+                </thead>
+                <tbody id="slaReferenceBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="faq" aria-labelledby="faqHeading">
+          <div class="section-header">
+            <div>
+              <h2 id="faqHeading">Help &amp; Frequently Asked Questions</h2>
+              <p>Guidance on writing effective tickets, category rules, and priority SLAs.</p>
+            </div>
+          </div>
+
+          <div class="faq-grid">
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>How should I write a ticket description for accurate triage?</summary>
+                <div class="faq-body">
+                  Include three details in 1–2 clear sentences: (1) the affected system or hardware (e.g., VPN,
+                  Okta MFA, Outlook, MacBook), (2) any specific error message, and (3) business impact (e.g.,
+                  "blocking our entire team" vs. "minor question for next week"). Descriptions must be at least
+                  10 characters long.
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>What are the 7 ticket categories and which teams own them?</summary>
+                <div class="faq-body">
+                  Tickets route to: <strong>Security</strong> (InfoSec / Incident Response),
+                  <strong>Login/Account</strong> (Identity &amp; Access Management),
+                  <strong>Network/Internet/VPN</strong> (Network &amp; VPN Operations),
+                  <strong>Email/Collaboration</strong> (Messaging &amp; Collaboration Team),
+                  <strong>Hardware/Laptop</strong> (Workplace Hardware Team),
+                  <strong>Software Access/Installation</strong> (Application &amp; Licensing Team), and
+                  <strong>Other</strong> (General IT Service Desk).
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>How does the engine decide between P1 Critical, P2 High, P3 Medium, and P4 Low?</summary>
+                <div class="faq-body">
+                  <strong>P1 Critical</strong> is assigned to security threats (phishing, malware, unauthorized
+                  access) and multi-user outages or urgent deadlines. <strong>P2 High</strong> covers single-user
+                  work stoppages such as lockouts, crashes, or blocked access.
+                  <strong>P3 Medium</strong> handles standard installs, license requests, and intermittent issues.
+                  <strong>P4 Low</strong> covers general how-to questions or flexible future requests.
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Where is my submitted ticket stored, and does this app require a backend?</summary>
+                <div class="faq-body">
+                  TriageDesk runs 100% locally in your browser using HTML5, CSS3, and vanilla JavaScript. Newly
+                  submitted tickets are saved to browser <span class="mono">localStorage</span> and merged
+                  with the 12 default sample tickets. Use <strong>Reset Demo Data</strong> on the All Tickets
+                  page anytime to restore the original set.
+                </div>
+              </details>
+            </div>
+
+            <aside class="surface-card" aria-label="Quick submission checklist">
+              <h3 style="font-size: 1rem">Quick Submission Checklist</h3>
+              <ul class="cheat-list">
+                <li><strong>Required fields:</strong> Full name, valid work email, and 10+ char description.</li>
+                <li><strong>Security first:</strong> Mention "phishing", "malware", or "unauthorized" for immediate P1 InfoSec routing.</li>
+                <li><strong>State impact:</strong> Note if an issue affects "entire team" (P1) or "blocks my work" (P2).</li>
+                <li><strong>Offline ready:</strong> Charts render via Chart.js CDN or built-in Canvas 2D offline.</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>TriageDesk · PS-01 AI IT Helpdesk Ticket Triage (HTML5, CSS3 &amp; Vanilla JS)</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="raise-ticket.html">Raise a Ticket</a>
+          <a href="tickets.html">All Tickets</a>
+          <a href="dashboard.html#faq">Help &amp; FAQ</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
